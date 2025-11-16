@@ -138,6 +138,25 @@ celerybeat.pid
 .env
 .envrc
 .venv
+__pycache__/
+*.pyc
+.DS_Store
+
+# Data and logs
+data/**
+!data/bronze/
+!data/silver/
+!data/gold/
+logs/**
+
+# Airflow local state (if used)
+airflow_home/**
+
+# UV / Python build artifacts
+.uv/
+dist/
+build/
+*.egg-info/
 env/
 venv/
 ENV/

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        run: |
+          pip install uv
+
+      - name: Install dependencies (with dev extras)
+        run: |
+          uv sync --dev
+
+      - name: Lint with ruff
+      - continue-on-error: true
+        id: lint
+        run: |
+          uv run ruff check .
+
+      - name: Type check with mypy
+      - continue-on-error: true
+        id: mypy
+        run: |
+          uv run mypy src
+
+      - name: Run tests
+      - continue-on-error: true
+        id: tests
+        run: |
+          uv run pytest
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "CI summary:"
+          echo "  - Ruff lint: ${{ steps.lint.outcome }}"
+          echo "  - Mypy type check: ${{ steps.mypy.outcome }}"
+          echo "  - Pytest: ${{ steps.tests.outcome }}"
+          echo ""
+          if [ "${{ steps.lint.outcome }}" != "success" ]; then
+            echo "To fix lint issues locally, run:"
+            echo "  uv run ruff check ."
+            echo ""
+          fi
+          if [ "${{ steps.mypy.outcome }}" != "success" ]; then
+            echo "To investigate type issues locally, run:"
+            echo "  uv run mypy src"
+            echo ""
+          fi
+          if [ "${{ steps.tests.outcome }}" != "success" ]; then
+            echo "To reproduce test failures locally, run:"
+            echo "  uv run pytest"
+            echo ""

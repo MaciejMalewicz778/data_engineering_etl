@@ -1,0 +1,18 @@
+{
+  "id": "products_silver_gold",
+  "description": "End-to-end pipeline for products data: raw bronze -> silver -> gold.",
+  "jobs": [
+    {
+      "name": "raw_base_products",
+      "config_path": "etl_core.data_processors.bronze_to_silver.raw_base_products.RawBaseProductsDataConfig",
+      "depends_on": [],
+      "options": {}
+    },
+    {
+      "name": "products_category_mart",
+      "config_path": "etl_core.data_processors.silver_to_gold.products_category_mart.ProductsCategoryMartDataConfig",
+      "depends_on": ["raw_base_products"],
+      "options": {}
+    }
+  ]
+}

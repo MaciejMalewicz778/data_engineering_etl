@@ -1,0 +1,31 @@
+[project]
+name = "data-engineering-etl"
+version = "0.1.0"
+description = "Learning project: PySpark + Delta Lake + Airflow ETL"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Maciej Malewicz" }]
+dependencies = [
+    "pyspark>=3.5.0,<4.0.0",
+    "delta-spark>=3.2.0,<4.0.0",
+    "pydantic>=2.7,<3.0",
+    "click>=8.1,<9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "mypy>=1.10",
+    "ruff>=0.4",
+]
+airflow = [
+    "apache-airflow>=2.9,<3.0",
+]
+
+[project.scripts]
+etl-cli = "etl_core.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
